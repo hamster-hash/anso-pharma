@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --anso-blue: #003087;
+  --anso-blue-light: #0047c4;
+  --anso-red: #C8102E;
+  --anso-gold: #D4A017;
+  --anso-dark: #001340;
+  --anso-light: #EAF0FF;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: #f8f9ff;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f0f4ff; }
+::-webkit-scrollbar-thumb { background: var(--anso-blue); border-radius: 3px; }
+
+/* ── Glassmorphism Navbar ── */
+.glass-nav {
+  background: rgba(0, 48, 135, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+}
+
+.glass-nav-scrolled {
+  background: rgba(0, 19, 64, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.3);
+}
+
+/* ── Hero BG — customise url() with your own image ── */
+.bg-img {
+  background-image:
+    linear-gradient(135deg, rgba(0,19,64,0.93) 0%, rgba(0,48,135,0.84) 50%, rgba(200,16,46,0.45) 100%),
+    url('/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ── Gradient mesh page bg ── */
+.mesh-bg {
+  background-color: #f0f4ff;
+  background-image:
+    radial-gradient(at 15% 50%, rgba(0,48,135,0.07) 0, transparent 55%),
+    radial-gradient(at 85% 20%, rgba(200,16,46,0.05) 0, transparent 45%),
+    radial-gradient(at 60% 85%, rgba(212,160,23,0.04) 0, transparent 45%);
+}
+
+/* ── Dot grid pattern ── */
+.dots-bg {
+  background-image: radial-gradient(rgba(0,48,135,0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ── Product card ── */
+.product-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,48,135,0.07);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 1px solid rgba(0,48,135,0.07);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-7px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(0,48,135,0.16);
+  border-color: rgba(0,48,135,0.18);
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--anso-blue), var(--anso-red));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover::before { opacity: 1; }
+
+/* ── Shimmer gold text ── */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--anso-gold) 0%,
+    #fff8e1 35%,
+    var(--anso-gold) 55%,
+    #fffde7 75%,
+    var(--anso-gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Primary button ── */
+.btn-primary {
+  background: linear-gradient(135deg, #C8102E, #a00c24);
+  color: white;
+  padding: 13px 32px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(200,16,46,0.38);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200,16,46,0.48);
+  background: linear-gradient(135deg, #e01535, #C8102E);
+  color: white;
+}
+
+/* ── Outline button ── */
+.btn-outline {
+  background: transparent;
+  color: white;
+  padding: 13px 32px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.9);
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* ── Section labels ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--anso-red);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--anso-dark);
+  line-height: 1.15;
+}
+
+/* ── Tag / badge ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ── Calendly dark section ── */
+.calendly-section {
+  background: linear-gradient(135deg, #001340 0%, #003087 55%, #001a5c 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.calendly-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 50%, rgba(200,16,46,0.14) 0, transparent 52%),
+    radial-gradient(circle at 82% 18%, rgba(212,160,23,0.09) 0, transparent 42%);
+  pointer-events: none;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Input dark style ── */
+.dark-input {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: white;
+  font-size: 14px;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.dark-input::placeholder { color: rgba(255,255,255,0.28); }
+.dark-input:focus { border-color: var(--anso-gold); }
+
+textarea.dark-input { resize: none; }
