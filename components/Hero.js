@@ -51,7 +51,7 @@ export default function Hero() {
       />
 
       {/* Main content */}
-      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto opaccity-1 ">
 
         {/* Badge pill */}
         <div
@@ -61,7 +61,7 @@ export default function Hero() {
             border: "1px solid rgba(255,255,255,0.2)",
             backdropFilter: "blur(12px)",
             animation: "fadeUp 0.7s ease 0.1s forwards",
-            opacity: 0,
+            opacity: 1,
           }}
         >
           <Shield size={13} style={{ color: "#D4A017" }} />
@@ -79,7 +79,7 @@ export default function Hero() {
             fontSize: "clamp(3rem, 9vw, 7rem)",
             fontWeight: 900,
             animation: "fadeUp 0.85s ease 0.2s forwards",
-            opacity: 0,
+            opacity: 1,
           }}
         >
           In the Service of
@@ -89,7 +89,7 @@ export default function Hero() {
         {/* Subtext */}
         <p
           className="text-white/65 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
-          style={{ animation: "fadeUp 0.85s ease 0.4s forwards", opacity: 0 }}
+          style={{ animation: "fadeUp 0.85s ease 0.4s forwards", opacity: 1 }}
         >
           ANSO Pharmaceuticals Pvt. Ltd. — Mumbai&apos;s dedicated pharmaceutical partner.
           Crafting quality medicines that heal, protect, and empower millions across India.
@@ -98,7 +98,7 @@ export default function Hero() {
         {/* CTA buttons */}
         <div
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          style={{ animation: "fadeUp 0.85s ease 0.6s forwards", opacity: 0 }}
+          style={{ animation: "fadeUp 0.85s ease 0.6s forwards", opacity: 1 }}
         >
           <a href="#contact" className="btn-primary text-base">
             Book a Meeting <ArrowRight size={18} />
@@ -111,7 +111,7 @@ export default function Hero() {
         {/* Mini stats */}
         <div
           className="mt-16 flex justify-center gap-12 md:gap-16"
-          style={{ animation: "fadeUp 0.85s ease 0.8s forwards", opacity: 0 }}
+          style={{ animation: "fadeUp 0.85s ease 0.8s forwards", opacity: 1 }}
         >
           {[
             { n: "50+", label: "Years" },
@@ -134,7 +134,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        style={{ animation: "fadeIn 1s ease 1.3s forwards", opacity: 0 }}
+        style={{ animation: "fadeIn 1s ease 1.3s forwards", opacity: 1 }}
       >
         <span className="text-white/35 text-[10px] tracking-[3px] uppercase">Scroll</span>
         <div className="w-px h-12 bg-gradient-to-b from-white/35 to-transparent" />
